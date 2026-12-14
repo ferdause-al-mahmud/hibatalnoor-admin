@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Brand colours match the storefront (customer/app/globals.css). */
+:root {
+  color-scheme: light;
+  --background: #f5f6fa;
+  --foreground: #202124;
+  --brand-primary: #14523b;
+  --brand-secondary: #c9a24b;
+  --brand-neutral: #ffffff;
+  --brand-accent: #1c1c1c;
+  --brand-ink: #111a16;
+
+  /* Admin surfaces and text, derived from the brand ink. */
+  --surface: #ffffff;
+  --surface-muted: #f8f9fc;
+  --line: #e6e8ef;
+  --line-strong: #d5d9e3;
+  --muted: #6b7385;
+  --subtle: #9aa1b0;
+
+  /* Status colours: reserved for state, always paired with a label. */
+  --good: #2f7a45;
+  --good-soft: #e7f3ea;
+  --warn: #9b6426;
+  --warn-soft: #fbf1e1;
+  --bad: #b23b3b;
+  --bad-soft: #fbeaea;
+  --info: #2b5ea8;
+  --info-soft: #e8f0fb;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-neutral: var(--brand-neutral);
+  --color-brand-accent: var(--brand-accent);
+  --color-brand-ink: var(--brand-ink);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: var(--font-manrope-sans);
+  --shadow-card: 0 1px 2px rgb(21 37 72 / 4%), 0 4px 16px rgb(21 37 72 / 4%);
+  --shadow-pop: 0 18px 44px rgb(21 37 72 / 18%);
+
+  --animate-fade-in: fade-in 0.18s ease-out;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-manrope-sans), sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand-secondary);
+    outline-offset: 2px;
+  }
+}
